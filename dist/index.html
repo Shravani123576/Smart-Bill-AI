@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0b2722"><meta name="description" content="Break down electricity bills and shopping receipts, check totals, and see where your money goes. Your bill stays on your device."><meta property="og:title" content="SmartBill AI | Understand your household bills"><meta property="og:description" content="Understand electricity bills and shopping receipts. Check totals and see where your money goes."><title>SmartBill AI | Understand your household bills</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./civic.css"><script type="module" src="./app.mjs"></script><script type="module" src="./shopping.mjs"></script></head>
+<body class="civic"><a class="skip-link" href="#main">Skip to main content</a>
+<div class="service-strip"><div class="wrap"><span>Household Bill Help</span><span>Independent public-interest tool</span></div></div>
+<header class="site-header"><div class="top wrap"><a href="./" class="logo"><span class="mark" aria-hidden="true">ϟ</span> SmartBill <b>AI</b></a><nav class="site-actions" aria-label="Main navigation"><a href="#help">How it works</a><a class="signin" href="./login/">Sign in</a></nav></div></header>
+<main class="wrap" id="main"><section class="hero civic-hero" aria-labelledby="intro-title"><div class="hero-copy"><div class="kicker">ELECTRICITY &amp; SHOPPING BILLS</div><h1 id="intro-title">Understand your household bills.</h1><p>See where your money goes, check the total, and read your bill in English, हिंदी or मराठी.</p><a class="hero-action" href="#bill-tools">Start with a bill</a><div class="hero-note">Bill files stay on your device.</div></div><div class="hero-photo"><picture><img src="./assets/bill-review.webp" alt="Hands reviewing a bill and a shopping receipt at a kitchen table" fetchpriority="high"></picture></div></section>
+<section class="tool-intro" aria-labelledby="tool-title" id="bill-tools"><div><div class="eyebrow">BILL TOOLS</div><h2 id="tool-title">Choose the bill you want to understand</h2></div><div class="tool-note">PDF, JPG, PNG or pasted text</div></section>
+<nav class="mode-switch" aria-label="Bill type"><button type="button" id="mode-electric" aria-pressed="true">Electricity bill</button><button type="button" id="mode-shopping" aria-pressed="false">Shopping receipt</button></nav>
+<div id="electric"><div class="workspace">
+<section class="card input"><div class="eyebrow">YOUR BILL</div><h2>Add a bill</h2><p class="muted">Upload a PDF or a clear photo. Or paste bill text below.</p>
+<label class="drop" id="drop"><span class="upload" aria-hidden="true">↑</span><strong id="filelabel">Choose a bill file</strong><small>PDF, JPG or PNG · up to 10 MB</small><input id="file" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"></label>
+<div id="status" role="status" aria-live="polite"></div>
+<label class="field" for="bill">Bill text <small>Review extracted amounts before relying on them.</small></label>
+<textarea id="bill" maxlength="30000" rows="5" placeholder="Energy charges ₹1,080&#10;Fixed charges ₹150&#10;Total amount due ₹1,450"></textarea>
+<div class="controls"><div><label class="field" for="language">Report language</label><select id="language"><option value="en">English</option><option value="hi">हिंदी</option><option value="mr">मराठी</option></select></div><button id="analyze" type="button" class="primary">Explain bill</button></div>
+<button type="button" id="sample" class="textbtn">Try a sample bill</button><button type="button" id="clear" class="textbtn secondary">Clear</button></section>
+<section class="card output" id="report" aria-live="polite"><div class="eyebrow">BILL REPORT</div><div id="empty"><div class="receipt" aria-hidden="true">▤</div><h2>Your breakdown goes here</h2><p class="muted">See the amount due, which charges contribute most, and whether the extracted amounts add up.</p></div><div id="result" hidden></div></section>
+</div><section class="card simulator" aria-labelledby="sim-title" id="simulator">
+<div class="sim-head"><div><div class="eyebrow" id="sim-eyebrow">WHAT IF?</div><h2 id="sim-title">Appliance Savings Simulator</h2><p class="muted" id="sim-intro">Compare two usage habits and see what you could save. This is an estimate, not an appliance reading from your bill.</p></div><span class="sim-badge" id="sim-badge">ENERGY COST ONLY</span></div>
+<form id="sim-form" class="sim-form" novalidate>
+<div><label class="field" for="sim-kind" id="sim-kind-label">Appliance</label><select id="sim-kind"><option value="fan">Ceiling fan</option><option value="led">LED light</option><option value="ac">Air conditioner</option><option value="fridge">Refrigerator</option><option value="tv">Television</option><option value="heater">Water heater</option><option value="washer">Washing machine</option><option value="iron">Clothes iron</option><option value="laptop">Laptop</option><option value="pump">Water pump</option><option value="custom">Custom appliance</option></select></div>
+<div><label class="field" for="sim-watts" id="sim-watts-label">Power (watts)</label><input id="sim-watts" type="number" min="1" max="20000" step="1" value="60" required></div>
+<div><label class="field" for="sim-current" id="sim-current-label">Current hours / day</label><input id="sim-current" type="number" min="0" max="24" step="0.1" value="8" required></div>
+<div><label class="field" for="sim-target" id="sim-target-label">Try hours / day</label><input id="sim-target" type="number" min="0" max="24" step="0.1" value="6" required></div>
+<div><label class="field" for="sim-days" id="sim-days-label">Billing days</label><input id="sim-days" type="number" min="1" max="366" step="1" value="30" required></div>
+<div><label class="field" for="sim-rate" id="sim-rate-label">Energy rate (₹ / unit)</label><input id="sim-rate" type="number" min="0" max="500" step="0.01" value="8" required></div>
+</form>
+<div class="sim-rate-line"><small id="sim-rate-help">₹8 is an example rate. Edit these values to match your appliance and bill.</small><button class="textbtn" id="sim-bill-rate" type="button" hidden>Use estimated rate from this bill</button></div>
+<p id="sim-error" class="checks warn" role="status" hidden></p>
+<div class="sim-results" id="sim-results" role="status" aria-live="polite">
+<div class="fact"><span id="sim-before-name">Current estimate</span><strong id="sim-before-cost"></strong><small id="sim-before-units"></small></div>
+<div class="fact"><span id="sim-after-name">New estimate</span><strong id="sim-after-cost"></strong><small id="sim-after-units"></small></div>
+<div class="fact savings"><span id="sim-diff-name">Potential savings</span><strong id="sim-diff-cost"></strong><small id="sim-diff-units"></small></div>
+</div><p class="sim-note muted" id="sim-note">Watts × hours × days ÷ 1,000 gives units (kWh). Actual usage varies, especially for appliances that cycle on and off. Fixed fees, tax and tariff slab changes are excluded.</p>
+</section></div>
+<section id="shopping" hidden aria-label="Shopping receipts">
+<div class="workspace">
+<section class="card input"><div class="eyebrow">SHOPPING SPEND</div><h2>Read a shopping receipt</h2><p class="muted">See spending by category. Review the extracted lines before relying on the totals.</p>
+<label class="drop" id="shop-drop"><span class="upload" aria-hidden="true">↑</span><strong id="shop-file-label">Choose a receipt file</strong><small>PDF, JPG or PNG · up to 10 MB</small><input id="shop-file" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"></label>
+<div id="shop-status" role="status" aria-live="polite"></div>
+<label class="field" for="shop-text">Receipt text <small>One item per line, with its final line price at the end.</small></label>
+<textarea id="shop-text" rows="6" maxlength="30000" placeholder="Rice 2 x 90.00 180.00&#10;Milk 96.00&#10;Total 276.00"></textarea>
+<div class="controls"><div><label class="field" for="shop-budget">Trip budget (₹, optional)</label><input id="shop-budget" type="number" min="0" max="10000000" step="0.01" placeholder="e.g. 600"></div><div><label class="field" for="shop-language">Report language</label><select id="shop-language"><option value="en">English</option><option value="hi">हिंदी</option><option value="mr">मराठी</option></select></div></div>
+<div class="shop-actions"><button type="button" class="primary" id="shop-analyze">Break down receipt</button><button type="button" class="textbtn" id="shop-sample">Try sample receipt</button><button type="button" class="textbtn secondary" id="shop-clear">Clear</button></div>
+</section>
+<section class="card output" aria-live="polite"><div class="eyebrow">RECEIPT REPORT</div><div id="shop-empty"><div class="receipt" aria-hidden="true">▤</div><h2>Your shopping breakdown</h2><p class="muted">See categories, check the printed total and compare the bill with your trip budget.</p></div><div id="shop-result" hidden></div></section>
+</div>
+<section class="card shop-review" id="shop-review" hidden aria-labelledby="shop-review-title"><div class="eyebrow">REVIEW</div><h2 id="shop-review-title">Check the extracted items</h2><p class="muted">Correct an amount or category, or remove a line. Reports update automatically.</p><div class="receipt-table" id="shop-items"></div><button class="textbtn" type="button" id="shop-add">Add a missing item</button></section>
+</section>
+<aside class="privacy"><strong>Private by design</strong><span>Files are processed on this device, not sent to a server. This tool explains printed charges; it cannot measure appliance-level usage.</span></aside>
+<section id="help" class="card help-card" aria-labelledby="help-title"><div class="eyebrow">HOW IT WORKS</div><h2 id="help-title">From bill to breakdown</h2><ol><li><strong>Add a document.</strong> Upload a bill or start with a sample.</li><li><strong>Review what was read.</strong> Check extracted prices against the original.</li><li><strong>Check the total.</strong> See recognised charges and any difference.</li></ol></section>
+</main><footer class="wrap">SmartBill AI <span>Independent prototype. Not a government or utility service.</span></footer></body></html>
